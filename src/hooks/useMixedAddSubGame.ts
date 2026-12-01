@@ -24,7 +24,7 @@ interface GameState {
 
 const TOTAL_QUESTIONS = 10;
 
-// Generate random number with exclusion of 0
+// Tire un nombre au hasard, jamais 0 (le paramètre excludeZero est conservé pour compatibilité)
 const generateRandomNumber = (min: number, max: number, excludeZero: boolean = false, decimal: boolean = false): number => {
   let num: number;
   do {
@@ -33,7 +33,7 @@ const generateRandomNumber = (min: number, max: number, excludeZero: boolean = f
     } else {
       num = Math.floor(Math.random() * (max - min + 1)) + min;
     }
-  } while (excludeZero && num === 0);
+  } while (num === 0); // jamais 0 : « 7 - (0) » ou « + (0) » n'a pas d'intérêt
   return num;
 };
 
@@ -79,7 +79,8 @@ const generateQuestion = (type: number, id: number): Question => {
     case 3: {
       // TYPE 3: a-(...)=c (opération à trou)
       const a = generateRandomNumber(-10, 10, false);
-      const c = generateRandomNumber(-10, 10, false);
+      let c: number;
+      do { c = generateRandomNumber(-10, 10, false); } while (c === a); // le nombre manquant ne doit pas être 0
       const missingNumber = a - c; // b = a - c donc a - b = c
       
       numbers = [a, missingNumber, c];

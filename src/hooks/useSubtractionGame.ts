@@ -25,12 +25,15 @@ export interface GameState {
 
 const TOTAL_QUESTIONS = 10;
 
+// Tire un nombre au hasard entre min et max, jamais 0 (un calcul avec 0 n'a pas d'intérêt ici)
 const generateRandomNumber = (min: number, max: number, decimal: boolean = false): number => {
-  if (decimal) {
-    const num = Math.random() * (max - min) + min;
-    return Math.round(num * 10) / 10;
-  }
-  return Math.floor(Math.random() * (max - min + 1)) + min;
+  let num: number;
+  do {
+    num = decimal
+      ? Math.round((Math.random() * (max - min) + min) * 10) / 10
+      : Math.floor(Math.random() * (max - min + 1)) + min;
+  } while (num === 0);
+  return num;
 };
 
 const formatNumber = (num: number): string => {

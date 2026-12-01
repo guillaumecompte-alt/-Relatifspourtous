@@ -23,8 +23,13 @@ export interface ExamState {
 
 const TOTAL_QUESTIONS = 20;
 
+// Tire un entier au hasard entre min et max, jamais 0
 const generateRandomNumber = (min: number, max: number): number => {
-  return Math.floor(Math.random() * (max - min + 1)) + min;
+  let num: number;
+  do {
+    num = Math.floor(Math.random() * (max - min + 1)) + min;
+  } while (num === 0);
+  return num;
 };
 
 const formatNumber = (num: number): string => {
