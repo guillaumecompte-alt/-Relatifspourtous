@@ -36,6 +36,9 @@ const generateRandomNumber = (min: number, max: number, decimal: boolean = false
   return num;
 };
 
+// Un facteur 1 ou −1 rend la multiplication sans intérêt (× 1 ne change rien, × (−1) ne fait que changer le signe)
+const isTrivialFactor = (n: number): boolean => Math.abs(n) === 1;
+
 const formatNumber = (num: number): string => {
   return num.toString().replace('.', ',');
 };
@@ -70,13 +73,13 @@ const generateQuestion = (type: number, id: number): Question => {
   let answer = 0;
 
   switch (type) {
-    case 1: // a×b=? avec a et b entiers relatifs entre -10 et 10, non nuls
+    case 1: // a×b=? avec a et b entiers relatifs entre -10 et 10, ni 0, ni 1, ni -1
       do {
         numbers = [
           generateRandomNumber(-10, 10),
           generateRandomNumber(-10, 10)
         ];
-      } while (numbers[0] === 0 || numbers[1] === 0);
+      } while (numbers.some(isTrivialFactor));
       expression = formatMultiplicationExpression(numbers);
       answer = numbers[0] * numbers[1];
       break;
@@ -87,7 +90,7 @@ const generateQuestion = (type: number, id: number): Question => {
           generateRandomNumber(-10, 10),
           generateRandomNumber(-10, 10)
         ];
-      } while (numbers[0] === 0 || numbers[1] === 0 || (numbers[0] > 0 && numbers[1] > 0));
+      } while (numbers.some(isTrivialFactor) || (numbers[0] > 0 && numbers[1] > 0));
       expression = formatMultiplicationExpression(numbers);
       answer = numbers[0] * numbers[1];
       break;
@@ -101,8 +104,8 @@ const generateQuestion = (type: number, id: number): Question => {
         for (let i = 0; i < factorCount; i++) {
           numbers.push(generateRandomNumber(-4, 4));
         }
-        // Vérifier qu'aucun n'est zéro et qu'au moins 2 sont négatifs
-      } while (numbers.some(n => n === 0) || numbers.filter(n => n < 0).length < 2);
+        // Facteurs entre −4 et 4 sans 0, 1 ni −1, et au moins 2 négatifs
+      } while (numbers.some(isTrivialFactor) || numbers.filter(n => n < 0).length < 2);
       
       expression = formatMultiplicationExpression(numbers);
       answer = numbers.reduce((acc, num) => acc * num, 1);
@@ -111,14 +114,9 @@ const generateQuestion = (type: number, id: number): Question => {
     case 4: // a×b×c=? avec regroupement astucieux
       const smartPairs = getSmartDecimalPairs();
       const selectedPair = smartPairs[Math.floor(Math.random() * smartPairs.length)];
-      const integerFactor = generateRandomNumber(-10, 10);
-      
-      // S'assurer que le facteur entier n'est pas zéro
-      if (integerFactor === 0) {
-        numbers = [selectedPair[0], selectedPair[1], integerFactor === 0 ? 1 : integerFactor];
-      } else {
-        numbers = [selectedPair[0], selectedPair[1], integerFactor];
-      }
+      let integerFactor: number;
+      do { integerFactor = generateRandomNumber(-10, 10); } while (isTrivialFactor(integerFactor));
+      numbers = [selectedPair[0], selectedPair[1], integerFactor];
       
       // Mélanger l'ordre des facteurs
       for (let i = numbers.length - 1; i > 0; i--) {
