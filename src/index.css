@@ -251,16 +251,16 @@ All colors MUST be HSL.
 .home-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .home-card, .home-exam { font: inherit; color: #f4f5ff; text-align: left; cursor: pointer; border-radius: 12px; border: 1px solid rgba(164,176,220,.13);
   background: linear-gradient(145deg, rgba(25,33,57,.92), rgba(15,21,39,.92)); transition: border-color .18s ease, background .18s ease, box-shadow .18s ease, transform .1s ease; }
-.home-card { display: flex; align-items: center; gap: 11px; padding: 12px; min-height: 64px; }
+.home-card { display: flex; align-items: center; gap: 10px; padding: 12px 10px; min-height: 64px; min-width: 0; overflow: hidden; }
 .home-card:hover, .home-exam:hover { border-color: #8e7cff99; background: #7665e624; box-shadow: 0 0 0 3px #8170ed1a; }
 .home-card:active, .home-exam:active { transform: translateY(1px); }
 .home-card:focus-visible, .home-exam:focus-visible { outline: 3px solid #9586ff; outline-offset: 2px; }
 .home-card-symbol { flex: none; width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; font-size: 19px; font-weight: 800;
   color: #c9c2ff; background: #7665e620; border: 1px solid #9586ff38; }
 .home-card-text { min-width: 0; display: flex; flex-direction: column; }
-.home-card-text b { font-size: 16px; font-weight: 750; line-height: 1.25; }
-.home-card-text small { color: #a1a9c4; font-size: 12.5px; line-height: 1.35; }
-.home-exam { width: 100%; min-height: 52px; padding: 14px; display: flex; align-items: center; justify-content: center; gap: 8px;
+.home-card-text b { font-size: 16px; font-weight: 750; line-height: 1.25; overflow-wrap: break-word; }
+.home-card-text small { color: #a1a9c4; font-size: 12.5px; line-height: 1.35; overflow-wrap: break-word; }
+.home-exam { width: 100%; min-height: 52px; padding: 12px 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center;
   font-size: 17px; font-weight: 780; background: #7665e6; border-color: transparent; box-shadow: 0 8px 24px #7563ff40; }
 .home-exam:hover { background: #8573f2; }
 .home-exam small { font-size: 13px; font-weight: 600; opacity: .8; }
@@ -284,3 +284,9 @@ body::before { width: 320px; height: 320px; background: #6f59ff; top: 160px; lef
 body::after { width: 280px; height: 280px; background: #22c8b0; bottom: -80px; right: -170px; opacity: .07; }
 /* Les pages laissent voir le fond du body */
 .min-h-screen.bg-background { background-color: transparent; }
+
+/* Écran étroit ou texte agrandi : la pastille passe au-dessus pour laisser toute la largeur au nom */
+@media (max-width: 400px) {
+  .home-card { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 8px; padding: 12px; }
+  .home-card-symbol { width: 32px; height: 32px; font-size: 17px; }
+}

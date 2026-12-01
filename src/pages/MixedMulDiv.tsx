@@ -72,7 +72,7 @@ const MixedMulDiv = () => {
         questionNumber={gameState.questionNumber}
         total={10}
         score={gameState.totalCorrect}
-        tag={gameState.currentQuestion?.type === 'multiplication' ? 'Multiplication' : 'Division'}
+        tag={gameState.currentQuestion?.type === 'multiplication' ? 'Produit' : 'Quotient'}
         expression={gameState.currentQuestion?.expression ?? ''}
         inputValue={inputValue}
         onInputChange={setInputValue}

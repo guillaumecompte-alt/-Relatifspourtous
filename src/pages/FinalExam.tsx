@@ -7,10 +7,10 @@ import { QuizStart, QuizResult } from "@/components/QuizIntroResult";
 import { TeacherAvatar } from "@/components/TeacherAvatar";
 
 const operationLabels: Record<Operation, string> = {
-  addition: 'Addition',
-  soustraction: 'Soustraction',
-  multiplication: 'Multiplication',
-  division: 'Division'
+  addition: 'Somme',
+  soustraction: 'Différence',
+  multiplication: 'Produit',
+  division: 'Quotient'
 };
 
 const FinalExam = () => {

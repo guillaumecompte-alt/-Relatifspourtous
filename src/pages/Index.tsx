@@ -3,12 +3,12 @@ import { WelcomeAvatar } from "@/components/WelcomeAvatar";
 
 // Les exercices proposés sur la page d'accueil
 const exercises = [
-  { title: "Addition", detail: "additionner des relatifs", symbol: "+", path: "/addition" },
-  { title: "Soustraction", detail: "soustraire des relatifs", symbol: "−", path: "/subtraction" },
-  { title: "Mélange + et −", detail: "additions et soustractions", symbol: "±", path: "/mixed-add-sub" },
-  { title: "Multiplication", detail: "la règle des signes", symbol: "×", path: "/multiplication" },
-  { title: "Division", detail: "quotients de relatifs", symbol: "÷", path: "/division" },
-  { title: "Mélange × et ÷", detail: "5 multiplications, 5 divisions", symbol: "×÷", path: "/mixed-mul-div" },
+  { title: "Somme", detail: "additionner des relatifs", symbol: "+", path: "/addition" },
+  { title: "Différence", detail: "soustraire des relatifs", symbol: "−", path: "/subtraction" },
+  { title: "Mélange +\u00a0et\u00a0−", detail: "additions et soustractions", symbol: "±", path: "/mixed-add-sub" },
+  { title: "Produit", detail: "la règle des signes", symbol: "×", path: "/multiplication" },
+  { title: "Quotient", detail: "diviser des relatifs", symbol: "÷", path: "/division" },
+  { title: "Mélange ×\u00a0et\u00a0÷", detail: "5 multiplications, 5 divisions", symbol: "×÷", path: "/mixed-mul-div" },
 ];
 
 const Index = () => {
@@ -46,7 +46,8 @@ const Index = () => {
         </div>
 
         <button type="button" className="home-exam" onClick={() => navigate("/final-exam")}>
-          🎓 Examen final <small>20 questions, tout mélangé</small>
+          <span>🎓 Examen final</span>
+          <small>20 questions, tout mélangé</small>
         </button>
 
         <p className="home-note">

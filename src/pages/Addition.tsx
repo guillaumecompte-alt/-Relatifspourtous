@@ -37,7 +37,7 @@ const Addition = () => {
     return (
       <div className="min-h-screen bg-background">
         <QuizStart
-          title="Addition"
+          title="Somme"
           gradientClass="gradient-addition"
           onBack={() => navigate('/')}
           symbol="+"
@@ -52,7 +52,7 @@ const Addition = () => {
     return (
       <div className="min-h-screen bg-background">
         <QuizResult
-          title="Addition"
+          title="Somme"
           gradientClass="gradient-addition"
           onBack={() => navigate('/')}
           correct={gameState.totalCorrect}
@@ -66,7 +66,7 @@ const Addition = () => {
   return (
     <div className="min-h-screen bg-background">
       <QuizScreen
-        title="Addition"
+        title="Somme"
         gradientClass="gradient-addition"
         onBack={() => navigate('/')}
         questionNumber={gameState.questionNumber}

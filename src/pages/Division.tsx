@@ -37,7 +37,7 @@ const Division = () => {
     return (
       <div className="min-h-screen bg-background">
         <QuizStart
-          title="Division"
+          title="Quotient"
           gradientClass="gradient-division"
           onBack={() => navigate('/')}
           symbol="÷"
@@ -52,7 +52,7 @@ const Division = () => {
     return (
       <div className="min-h-screen bg-background">
         <QuizResult
-          title="Division"
+          title="Quotient"
           gradientClass="gradient-division"
           onBack={() => navigate('/')}
           correct={gameState.totalCorrect}
@@ -66,7 +66,7 @@ const Division = () => {
   return (
     <div className="min-h-screen bg-background">
       <QuizScreen
-        title="Division"
+        title="Quotient"
         gradientClass="gradient-division"
         onBack={() => navigate('/')}
         questionNumber={gameState.questionNumber}

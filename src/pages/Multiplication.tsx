@@ -37,7 +37,7 @@ const Multiplication = () => {
     return (
       <div className="min-h-screen bg-background">
         <QuizStart
-          title="Multiplication"
+          title="Produit"
           gradientClass="gradient-multiplication"
           onBack={() => navigate('/')}
           symbol="×"
@@ -52,7 +52,7 @@ const Multiplication = () => {
     return (
       <div className="min-h-screen bg-background">
         <QuizResult
-          title="Multiplication"
+          title="Produit"
           gradientClass="gradient-multiplication"
           onBack={() => navigate('/')}
           correct={gameState.totalCorrect}
@@ -66,7 +66,7 @@ const Multiplication = () => {
   return (
     <div className="min-h-screen bg-background">
       <QuizScreen
-        title="Multiplication"
+        title="Produit"
         gradientClass="gradient-multiplication"
         onBack={() => navigate('/')}
         questionNumber={gameState.questionNumber}

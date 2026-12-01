@@ -37,7 +37,7 @@ const Subtraction = () => {
     return (
       <div className="min-h-screen bg-background">
         <QuizStart
-          title="Soustraction"
+          title="Différence"
           gradientClass="gradient-subtraction"
           onBack={() => navigate('/')}
           symbol="−"
@@ -52,7 +52,7 @@ const Subtraction = () => {
     return (
       <div className="min-h-screen bg-background">
         <QuizResult
-          title="Soustraction"
+          title="Différence"
           gradientClass="gradient-subtraction"
           onBack={() => navigate('/')}
           correct={gameState.totalCorrect}
@@ -66,7 +66,7 @@ const Subtraction = () => {
   return (
     <div className="min-h-screen bg-background">
       <QuizScreen
-        title="Soustraction"
+        title="Différence"
         gradientClass="gradient-subtraction"
         onBack={() => navigate('/')}
         questionNumber={gameState.questionNumber}
