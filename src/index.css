@@ -120,3 +120,38 @@ All colors MUST be HSL.
     background-attachment: fixed;
   }
 }
+/* Pavé de saisie : même style que l'appli « Calcul littéral » d'outilotheque.fr */
+.kp { max-width: 420px; margin: 0 auto; }
+.kp-answer {
+  min-height: 62px; margin: 0 4px 14px; padding: 4px 2px;
+  display: flex; align-items: center; justify-content: center;
+  border-bottom: 2px dashed #737e9f;
+  font-size: clamp(30px, 8vw, 38px); font-weight: 700; color: #f4f5ff;
+  font-variant-numeric: tabular-nums; word-break: break-all;
+}
+.kp-placeholder { font-family: Inter, system-ui, sans-serif; font-size: 15px; font-weight: 500; color: #737e9f; }
+.kp-caret { display: inline-block; width: 2px; height: 1.05em; margin-left: 3px; background: #9586ff; animation: kp-blink 1s steps(1) infinite; }
+@keyframes kp-blink { 50% { opacity: 0; } }
+.kp-pad { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+.kp-key {
+  min-height: 56px; border-radius: 10px; border: 1px solid rgba(166, 178, 222, .16);
+  background: #141b31; color: #f4f5ff; font-size: 25px; font-weight: 600;
+  box-shadow: 0 2px 0 #00000066; display: flex; align-items: center; justify-content: center;
+  user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  cursor: pointer; transition: background .12s ease, transform .06s ease, box-shadow .06s ease;
+}
+.kp-key:hover:not(:disabled) { background: #1a2240; }
+.kp-key:active:not(:disabled), .kp-key.is-pressed { transform: translateY(2px); box-shadow: none; }
+.kp-key:focus-visible { outline: 3px solid #9586ff; outline-offset: 2px; }
+.kp-op { background: #7665e626; border-color: #9586ff40; color: #dedaff; font-size: 28px; }
+.kp-op:hover:not(:disabled) { background: #7665e640; }
+.kp-del svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.kp-clr { font-size: 15px; font-weight: 750; color: #ff777f; }
+.kp-go {
+  grid-column: span 2; background: #7665e6; border-color: #7665e6; color: #fff;
+  font-size: 19px; font-weight: 780; box-shadow: 0 2px 0 #3f3196, 0 6px 18px #7563ff33;
+}
+.kp-go:hover:not(:disabled) { background: #8573f2; }
+.kp-go:disabled { opacity: .45; cursor: default; box-shadow: 0 2px 0 #3f3196; }
+@media (max-height: 640px) { .kp-key { min-height: 48px; font-size: 22px; } .kp-answer { min-height: 50px; margin-bottom: 10px; } }
+@media (prefers-reduced-motion: reduce) { .kp-caret { animation: none; } }

@@ -1,5 +1,4 @@
-import { Button } from "@/components/ui/button";
-import { Trash2 } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 interface NumericKeypadProps {
   value: string;
@@ -8,194 +7,128 @@ interface NumericKeypadProps {
   disabled?: boolean;
 }
 
+type KeyId = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "-" | "," | "del" | "clr" | "go";
+
+/**
+ * Pavé de saisie au style de l'appli « Calcul littéral » (outilotheque.fr) :
+ * touches en relief, signe et virgule en violet, Effacer en rouge, grand bouton Valider.
+ * Marche aussi au clavier de l'ordinateur : chiffres, « - », « , » ou « . »,
+ * Retour arrière, Échap pour tout effacer, Entrée pour valider.
+ */
 export const NumericKeypad = ({ value, onChange, onSubmit, disabled }: NumericKeypadProps) => {
-  const handleNumberClick = (num: string) => {
+  const [pressed, setPressed] = useState<KeyId | null>(null);
+  const pressTimer = useRef<number>();
+
+  const canSubmit = value.trim() !== "" && value !== "-" && !value.endsWith(",");
+
+  const press = useCallback(
+    (key: KeyId) => {
+      if (disabled) return;
+      switch (key) {
+        case "-":
+          // Le signe moins change le signe du nombre, à tout moment
+          onChange(value.startsWith("-") ? value.slice(1) : "-" + value);
+          break;
+        case ",":
+          if (value.includes(",")) return;
+          onChange(value === "" || value === "-" ? value + "0," : value + ",");
+          break;
+        case "del":
+          onChange(value.slice(0, -1));
+          break;
+        case "clr":
+          onChange("");
+          break;
+        case "go":
+          if (canSubmit) onSubmit();
+          break;
+        default:
+          if (value.replace(/[-,]/g, "").length >= 9) return;
+          onChange(value + key);
+      }
+    },
+    [value, onChange, onSubmit, disabled, canSubmit],
+  );
+
+  // Retour visuel quand on tape au clavier
+  const flash = (key: KeyId) => {
+    setPressed(key);
+    window.clearTimeout(pressTimer.current);
+    pressTimer.current = window.setTimeout(() => setPressed(null), 130);
+  };
+
+  useEffect(() => {
     if (disabled) return;
-    onChange(value + num);
-  };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const t = e.target as HTMLElement | null;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+      let key: KeyId | null = null;
+      if (/^[0-9]$/.test(e.key)) key = e.key as KeyId;
+      else if (e.key === "-" || e.key === "−") key = "-";
+      else if (e.key === "," || e.key === ".") key = ",";
+      else if (e.key === "Backspace") key = "del";
+      else if (e.key === "Escape" || e.key === "Delete") key = "clr";
+      else if (e.key === "Enter") key = "go";
+      if (!key) return;
+      e.preventDefault();
+      flash(key);
+      press(key);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [press, disabled]);
 
-  const handleCommaClick = () => {
-    if (disabled || value.includes(',')) return;
-    if (value === '' || value === '-') {
-      onChange(value + '0,');
-    } else {
-      onChange(value + ',');
-    }
-  };
+  useEffect(() => () => window.clearTimeout(pressTimer.current), []);
 
-  const handleMinusClick = () => {
-    if (disabled) return;
-    if (value === '') {
-      onChange('-');
-    }
-  };
-
-  const handleClear = () => {
-    if (disabled) return;
-    onChange('');
-  };
-
-  const handleBackspace = () => {
-    if (disabled) return;
-    onChange(value.slice(0, -1));
-  };
-
-  const canSubmit = value.trim() !== '' && value !== '-' && !value.endsWith(',');
+  const renderKey = (id: KeyId, label: React.ReactNode, className = "", aria?: string) => (
+    <button
+      key={id}
+      type="button"
+      className={`kp-key ${className} ${pressed === id ? "is-pressed" : ""}`}
+      onClick={() => press(id)}
+      disabled={disabled || (id === "go" && !canSubmit)}
+      aria-label={aria}
+    >
+      {label}
+    </button>
+  );
 
   return (
-    <div className="max-w-sm mx-auto">
-      {/* Display */}
-      <div className="mb-4 p-4 bg-muted rounded-lg min-h-[60px] flex items-center justify-center">
-        <span className="text-2xl font-dyslexic font-bold">
-          {value || '0'}
-        </span>
+    <div className="kp">
+      <div className="kp-answer font-dyslexic" aria-live="polite">
+        {value ? (
+          <span>{value.replace("-", "−")}</span>
+        ) : (
+          <span className="kp-placeholder">Ta réponse</span>
+        )}
+        {!disabled && <span className="kp-caret" aria-hidden="true" />}
       </div>
 
-      {/* Keypad */}
-      <div className="grid grid-cols-3 gap-3">
-        {/* Row 1 */}
-        <Button
-          variant="outline"
-          size="lg"
-          onClick={() => handleNumberClick('7')}
-          disabled={disabled}
-          className="h-14 text-xl font-dyslexic font-bold"
-        >
-          7
-        </Button>
-        <Button
-          variant="outline"
-          size="lg"
-          onClick={() => handleNumberClick('8')}
-          disabled={disabled}
-          className="h-14 text-xl font-dyslexic font-bold"
-        >
-          8
-        </Button>
-        <Button
-          variant="outline"
-          size="lg"
-          onClick={() => handleNumberClick('9')}
-          disabled={disabled}
-          className="h-14 text-xl font-dyslexic font-bold"
-        >
-          9
-        </Button>
-
-        {/* Row 2 */}
-        <Button
-          variant="outline"
-          size="lg"
-          onClick={() => handleNumberClick('4')}
-          disabled={disabled}
-          className="h-14 text-xl font-dyslexic font-bold"
-        >
-          4
-        </Button>
-        <Button
-          variant="outline"
-          size="lg"
-          onClick={() => handleNumberClick('5')}
-          disabled={disabled}
-          className="h-14 text-xl font-dyslexic font-bold"
-        >
-          5
-        </Button>
-        <Button
-          variant="outline"
-          size="lg"
-          onClick={() => handleNumberClick('6')}
-          disabled={disabled}
-          className="h-14 text-xl font-dyslexic font-bold"
-        >
-          6
-        </Button>
-
-        {/* Row 3 */}
-        <Button
-          variant="outline"
-          size="lg"
-          onClick={() => handleNumberClick('1')}
-          disabled={disabled}
-          className="h-14 text-xl font-dyslexic font-bold"
-        >
-          1
-        </Button>
-        <Button
-          variant="outline"
-          size="lg"
-          onClick={() => handleNumberClick('2')}
-          disabled={disabled}
-          className="h-14 text-xl font-dyslexic font-bold"
-        >
-          2
-        </Button>
-        <Button
-          variant="outline"
-          size="lg"
-          onClick={() => handleNumberClick('3')}
-          disabled={disabled}
-          className="h-14 text-xl font-dyslexic font-bold"
-        >
-          3
-        </Button>
-
-        {/* Row 4 */}
-        <Button
-          variant="outline"
-          size="lg"
-          onClick={handleMinusClick}
-          disabled={disabled}
-          className="h-14 text-xl font-dyslexic font-bold"
-        >
-          -
-        </Button>
-        <Button
-          variant="outline"
-          size="lg"
-          onClick={() => handleNumberClick('0')}
-          disabled={disabled}
-          className="h-14 text-xl font-dyslexic font-bold"
-        >
-          0
-        </Button>
-        <Button
-          variant="outline"
-          size="lg"
-          onClick={handleCommaClick}
-          disabled={disabled}
-          className="h-14 text-xl font-dyslexic font-bold"
-        >
-          ,
-        </Button>
-
-        {/* Row 5 - Controls */}
-        <Button
-          variant="outline"
-          size="lg"
-          onClick={handleBackspace}
-          disabled={disabled}
-          className="h-14"
-        >
-          <Trash2 className="h-5 w-5" />
-        </Button>
-        <Button
-          variant="outline"
-          size="lg"
-          onClick={handleClear}
-          disabled={disabled}
-          className="h-14 text-sm font-medium"
-        >
-          Effacer
-        </Button>
-        <Button
-          size="lg"
-          onClick={onSubmit}
-          disabled={disabled || !canSubmit}
-          className="h-14 text-lg font-semibold"
-        >
-          Valider
-        </Button>
+      <div className="kp-pad">
+        {renderKey("7", "7")}
+        {renderKey("8", "8")}
+        {renderKey("9", "9")}
+        {renderKey(
+          "del",
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 5H8l-6 7 6 7h13a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1Z" />
+            <path d="m11 9 6 6M17 9l-6 6" />
+          </svg>,
+          "kp-del",
+          "Effacer le dernier chiffre",
+        )}
+        {renderKey("4", "4")}
+        {renderKey("5", "5")}
+        {renderKey("6", "6")}
+        {renderKey("-", "−", "kp-op", "Changer le signe")}
+        {renderKey("1", "1")}
+        {renderKey("2", "2")}
+        {renderKey("3", "3")}
+        {renderKey(",", ",", "kp-op", "Virgule")}
+        {renderKey("clr", "Effacer", "kp-clr")}
+        {renderKey("0", "0")}
+        {renderKey("go", "Valider", "kp-go")}
       </div>
     </div>
   );
