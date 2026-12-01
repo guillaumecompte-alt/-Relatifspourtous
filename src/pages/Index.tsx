@@ -1,84 +1,58 @@
-import { CategoryCard } from "@/components/CategoryCard";
 import { useNavigate } from "react-router-dom";
 import { WelcomeAvatar } from "@/components/WelcomeAvatar";
-import { Plus, Minus, Calculator, X, Divide, GraduationCap, Shuffle } from "lucide-react";
+
+// Les exercices proposés sur la page d'accueil
+const exercises = [
+  { title: "Addition", detail: "additionner des relatifs", symbol: "+", path: "/addition" },
+  { title: "Soustraction", detail: "soustraire des relatifs", symbol: "−", path: "/subtraction" },
+  { title: "Mélange + et −", detail: "additions et soustractions", symbol: "±", path: "/mixed-add-sub" },
+  { title: "Multiplication", detail: "la règle des signes", symbol: "×", path: "/multiplication" },
+  { title: "Division", detail: "quotients de relatifs", symbol: "÷", path: "/division" },
+  { title: "Mélange × et ÷", detail: "5 multiplications, 5 divisions", symbol: "×÷", path: "/mixed-mul-div" },
+];
 
 const Index = () => {
   const navigate = useNavigate();
 
-  const categories = [
-    {
-      title: "Addition",
-      icon: Plus,
-      gradient: "bg-gradient-addition",
-      path: "/addition"
-    },
-    {
-      title: "Soustraction", 
-      icon: Minus,
-      gradient: "bg-gradient-subtraction",
-      path: "/subtraction"
-    },
-    {
-      title: "Mélange + et −",
-      icon: Calculator,
-      gradient: "bg-gradient-mixed",
-      path: "/mixed-add-sub"
-    },
-    {
-      title: "Multiplication",
-      icon: X,
-      gradient: "bg-gradient-multiplication", 
-      path: "/multiplication"
-    },
-    {
-      title: "Division",
-      icon: Divide,
-      gradient: "bg-gradient-division",
-      path: "/division"
-    },
-    {
-      title: "Mélange × et ÷",
-      icon: Shuffle,
-      gradient: "bg-gradient-mixed",
-      path: "/mixed-mul-div"
-    },
-    {
-      title: "Examen final",
-      icon: GraduationCap,
-      gradient: "bg-gradient-exam",
-      path: "/final-exam"
-    }
-  ];
-
   return (
-    <div className="min-h-screen bg-background p-4">
-      <div className="max-w-6xl mx-auto">
-        {/* Accueil : avatar du professeur */}
-        <div className="mb-10 sm:mb-12">
-          <WelcomeAvatar />
+    <div className="min-h-screen bg-background">
+      <main className="home">
+        <div className="home-eyebrow">NOMBRES RELATIFS · 4E</div>
+        <h1 className="home-title">
+          Entraînement<br />
+          <span>nombres relatifs.</span>
+        </h1>
+
+        <WelcomeAvatar />
+
+        <p className="home-lead">
+          7 exercices de 10 questions (20 pour l'examen final) : additions, soustractions, multiplications et
+          divisions. Les questions changent à chaque entraînement et la note s'affiche à la fin.
+        </p>
+
+        <div>
+          <div className="home-label" id="ex-label">EXERCICE</div>
+          <div className="home-grid" role="list" aria-labelledby="ex-label">
+            {exercises.map((ex) => (
+              <button key={ex.path} type="button" role="listitem" className="home-card" onClick={() => navigate(ex.path)}>
+                <span className="home-card-symbol" aria-hidden="true">{ex.symbol}</span>
+                <span className="home-card-text">
+                  <b>{ex.title}</b>
+                  <small>{ex.detail}</small>
+                </span>
+              </button>
+            ))}
+          </div>
         </div>
 
-        {/* Categories Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {categories.map((category) => (
-            <CategoryCard
-              key={category.path}
-              title={category.title}
-              icon={category.icon}
-              gradient={category.gradient}
-              onClick={() => navigate(category.path)}
-            />
-          ))}
-        </div>
+        <button type="button" className="home-exam" onClick={() => navigate("/final-exam")}>
+          🎓 Examen final <small>20 questions, tout mélangé</small>
+        </button>
 
-        {/* Footer */}
-        <div className="text-center mt-12">
-          <p className="text-muted-foreground">
-            Révise tes mathématiques et deviens un expert des nombres relatifs !
-          </p>
-        </div>
-      </div>
+        <p className="home-note">
+          Réponds avec le pavé de saisie. Sur ordinateur, le clavier marche aussi (chiffres, « - », virgule, Entrée pour valider).
+        </p>
+      </main>
     </div>
   );
 };
