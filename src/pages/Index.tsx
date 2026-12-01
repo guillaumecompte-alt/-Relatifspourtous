@@ -1,5 +1,6 @@
 import { CategoryCard } from "@/components/CategoryCard";
 import { useNavigate } from "react-router-dom";
+import { WelcomeAvatar } from "@/components/WelcomeAvatar";
 import { Plus, Minus, Calculator, X, Divide, GraduationCap, Shuffle } from "lucide-react";
 
 const Index = () => {
@@ -53,17 +54,9 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background p-4">
       <div className="max-w-6xl mx-auto">
-        {/* Header */}
-        <div className="text-center mb-12">
-          <div className="inline-block p-6 bg-gradient-primary rounded-full mb-6">
-            <Calculator className="w-16 h-16 text-white" />
-          </div>
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-primary bg-clip-text text-transparent">
-            Les Relatifs en 4ème
-          </h1>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Maîtrise les nombres relatifs avec des exercices interactifs et amusants !
-          </p>
+        {/* Accueil : avatar du professeur */}
+        <div className="mb-10 sm:mb-12">
+          <WelcomeAvatar />
         </div>
 
         {/* Categories Grid */}
