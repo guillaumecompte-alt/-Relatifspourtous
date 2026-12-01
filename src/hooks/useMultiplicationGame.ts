@@ -95,9 +95,8 @@ const generateQuestion = (type: number, id: number): Question => {
       answer = numbers[0] * numbers[1];
       break;
       
-    case 3: // a×b×c=? ou a×b×c×d=? avec au moins 2 nombres négatifs
-      const useThreeFactors = Math.random() < 0.5;
-      const factorCount = useThreeFactors ? 3 : 4;
+    case 3: // a×b×c=? avec au moins 2 nombres négatifs (3 facteurs : résultat au plus 64)
+      const factorCount = 3;
       
       do {
         numbers = [];

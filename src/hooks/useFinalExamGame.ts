@@ -79,11 +79,11 @@ const multiplicationQuestions = [
   { a: -6, b: 7, answer: -42 },
   { a: 8, b: -9, answer: -72 },
   { a: -5, b: -6, answer: 30 },
-  { a: 7, b: 8, answer: 56 },
+  { a: 7, b: -8, answer: -56 },
   { a: -3, b: 9, answer: -27 },
   { a: 4, b: -7, answer: -28 },
   { a: -8, b: -5, answer: 40 },
-  { a: 6, b: 9, answer: 54 },
+  { a: -6, b: -9, answer: 54 },
   { a: -2, b: 8, answer: -16 },
   { a: 5, b: -3, answer: -15 },
   { a: -9, b: -4, answer: 36 }
