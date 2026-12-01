@@ -5,7 +5,7 @@ import { ArrowLeft, Play, RotateCcw, CheckCircle, XCircle } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { useAdditionGame } from "@/hooks/useAdditionGame";
-import { NumericKeypad } from "@/components/NumericKeypad";
+import { QuizScreen } from "@/components/QuizScreen";
 import { TeacherAvatar } from "@/components/TeacherAvatar";
 
 const Addition = () => {
@@ -134,88 +134,26 @@ const Addition = () => {
   }
 
   return (
-    <div className="min-h-screen bg-background p-2 sm:p-4">
-      <div className="max-w-4xl mx-auto">
-        <div className="flex items-center gap-2 sm:gap-4 mb-3 sm:mb-6">
-          <Button 
-            variant="outline" 
-            size="icon"
-            onClick={() => navigate('/')}
-            className="shrink-0"
-          >
-            <ArrowLeft className="h-4 w-4" />
-          </Button>
-          <h1 className="text-lg sm:text-3xl font-bold bg-gradient-addition bg-clip-text text-transparent">
-            Addition
-          </h1>
-        </div>
+    <div className="min-h-screen bg-background">
+      <QuizScreen
+        title="Addition"
+        gradientClass="gradient-addition"
+        onBack={() => navigate('/')}
+        questionNumber={gameState.questionNumber}
+        total={10}
+        score={gameState.totalCorrect}
+        tag={`Type ${gameState.currentType}`}
+        expression={gameState.currentQuestion?.expression ?? ''}
+        inputValue={inputValue}
+        onInputChange={setInputValue}
+        onSubmit={handleSubmit}
+        showResult={gameState.showResult}
+        isCorrect={gameState.isCorrect}
+        userAnswer={gameState.userAnswer}
+        correctAnswer={gameState.currentQuestion?.answer}
+        onNext={handleNextQuestion}
+      />
 
-        <div className="grid gap-3 sm:gap-6">
-          {/* Progress and Info */}
-          <Card>
-            <CardHeader className="pb-2 sm:pb-3">
-              <div className="flex items-center justify-between">
-                <CardTitle className="text-sm sm:text-lg">
-                  Question {gameState.questionNumber} sur 10
-                </CardTitle>
-                <div className="flex gap-1 sm:gap-2">
-                  <Badge variant="outline" className="text-xs">Type {gameState.currentType}</Badge>
-                  <Badge variant="secondary" className="text-xs">{gameState.totalCorrect}/10</Badge>
-                </div>
-              </div>
-            </CardHeader>
-          </Card>
-
-          {/* Question */}
-          <Card>
-            <CardContent className="p-4 sm:p-8">
-              <div className="text-center">
-                <div className="text-lg sm:text-4xl font-dyslexic font-bold mb-4 sm:mb-8 p-3 sm:p-6 bg-muted rounded-lg whitespace-nowrap overflow-x-auto">
-                  {gameState.currentQuestion.expression} = ?
-                </div>
-
-                {!gameState.showResult ? (
-                  <div className="space-y-6">
-                    <NumericKeypad
-                      value={inputValue}
-                      onChange={setInputValue}
-                      onSubmit={handleSubmit}
-                      disabled={false}
-                    />
-                  </div>
-                ) : (
-                  <div className="space-y-6">
-                    <div className={`p-6 rounded-lg ${gameState.isCorrect ? 'border border-green-400/30 bg-green-500/10' : 'border border-red-400/30 bg-red-500/10'}`}>
-                      <div className="flex items-center justify-center gap-3 mb-4">
-                        {gameState.isCorrect ? (
-                          <CheckCircle className="h-8 w-8 text-green-300" />
-                        ) : (
-                          <XCircle className="h-8 w-8 text-red-300" />
-                        )}
-                        <span className={`text-xl font-semibold ${gameState.isCorrect ? 'text-green-300' : 'text-red-300'}`}>
-                          {gameState.isCorrect ? 'Correct !' : 'Incorrect'}
-                        </span>
-                      </div>
-                      
-                      <div className="text-lg">
-                        <p>Ta réponse : <span className="font-dyslexic font-bold">{gameState.userAnswer?.replace('.', ',')}</span></p>
-                        {!gameState.isCorrect && (
-                          <p>Bonne réponse : <span className="font-dyslexic font-bold text-green-300">{gameState.currentQuestion.answer.toString().replace('.', ',')}</span></p>
-                        )}
-                      </div>
-                    </div>
-
-                    <Button onClick={handleNextQuestion} size="lg">
-                      {gameState.questionNumber >= 10 ? 'Voir les résultats' : 'Question suivante'}
-                    </Button>
-                  </div>
-                )}
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-      </div>
-      
       {/* Avatar du professeur */}
       <TeacherAvatar
         isVisible={showAvatar && gameState.showResult}
